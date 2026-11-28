@@ -14,6 +14,14 @@
     hyprland = {
       enable = true;
       package = pkgs.unstable.hyprland;
+      portalPackage = pkgs.unstable.xdg-desktop-portal-hyprland.overrideAttrs (final: prev: {
+        patches = [
+          (pkgs.fetchurl {
+            url = "https://patch-diff.githubusercontent.com/raw/hyprwm/xdg-desktop-portal-hyprland/pull/471.patch";
+            hash = "sha256-zDMWK4WbEuOofcsOxqaYmLFojJEYqUV/sJ4dBdVq5F8=";
+          })
+        ];
+      });
       withUWSM = true;
     };
     seahorse.enable = true; # gnome-keyring secrets support
