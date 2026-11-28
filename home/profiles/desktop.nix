@@ -114,6 +114,7 @@ in
       }))
 
       # Utilities
+      awscli2 # to enable 'aws login'
       file-roller
       font-manager
       freecad
@@ -356,7 +357,43 @@ in
       ++ (lib.optional (builtins.hasAttr "flags" x) x.flags);
     };
     # defined without keybind func so the set can be modified in-function
-    alwaysActiveKeybinds = [
+    alwaysActiveKeybinds = let
+      UploadToS3Base = ''
+        FILE=$(ls -t $DIR | head -n1)
+        TEMP=$(mktemp)
+
+        trap 'rm -f "$TEMP"' EXIT
+
+        onSuccess () {
+          ${pkgs.libnotify}/bin/notify-send \
+            --app-name "$0" \
+            "Upload successful" \
+            "Uploaded to S3: $1\n\nURL copied to clipboard."
+          ${pkgs.wl-clipboard}/bin/wl-copy "$1"
+        }
+
+        onFail () {
+          ${pkgs.libnotify}/bin/notify-send \
+            --app-name "$0" \
+            "Upload failed" \
+            "Failed to send to S3 ($1)\n\nConsole:\n\n$(cat $TEMP)"
+        }
+
+        ${pkgs.awscli2}/bin/aws s3api put-object \
+          --acl public-read \
+          --bucket "ss.esibun.net" \
+          --key ''${FILE// /-} \
+          --body "$DIR/$FILE" 2> "$TEMP" && onSuccess "https://ss.esibun.net/''${FILE// /-}" || onFail $?
+      '';
+      UploadLastScreenshotToS3 = pkgs.writeScript "uploadLastScreenshotToS3" (lib.concatLines [
+        ''DIR="$HOME/Pictures/Screenshots"''
+        UploadToS3Base
+      ]);
+      UploadLastRecordingToS3 = pkgs.writeScript "uploadLastRecordingToS3" (lib.concatLines [
+        ''DIR="$HOME/Videos/Screencasts"''
+        UploadToS3Base
+      ]);
+    in [
       { key = "XF86AudioRaiseVolume"; func = ''dsp.exec_cmd("${pkgs.pulseaudio}/bin/pactl set-sink-volume @DEFAULT_SINK@ +5%")''; }
       { key = "XF86AudioLowerVolume"; func = ''dsp.exec_cmd("${pkgs.pulseaudio}/bin/pactl set-sink-volume @DEFAULT_SINK@ -5%")''; }
       { key = "${mod} + XF86AudioMute"; func = ''dsp.exec_cmd("${pkgs.pulseaudio}/bin/pactl set-sink-mute @DEFAULT_SINK@ toggle")''; }
@@ -365,6 +402,9 @@ in
       { key = "XF86AudioMute"; func = ''dsp.exec_cmd("${pkgs.pulseaudio}/bin/pactl set-source-mute @DEFAULT_SOURCE@ toggle")''; }
 
       { key = "${mod} + c"; func = ''dsp.exec_cmd("${pkgs.unstable.waytator}/bin/waytator --screenshot")''; }
+      { key = "${mod} + SHIFT + c"; func = ''dsp.exec_cmd("${pkgs.unstable.waytator}/bin/waytator --record")''; }
+      { key = "${mod} + v"; func = ''dsp.exec_cmd("${UploadLastScreenshotToS3}")''; }
+      { key = "${mod} + SHIFT + v"; func = ''dsp.exec_cmd("${UploadLastRecordingToS3}")''; }
 
       { key = "${mod} + Return"; func = ''dsp.exec_cmd("${terminal}")''; }
       { key = "${mod} + SHIFT + q"; func = ''dsp.window.close()''; }
