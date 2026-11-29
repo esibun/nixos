@@ -55,7 +55,7 @@
     # Non-Flake Inputs
     #
     backbeat = {
-      url = "https://github.com/zkldi/backbeat/releases/download/v1.0.0/Backbeat_1.0.0_amd64.AppImage";
+      url = "https://github.com/zkldi/backbeat/releases/download/v1.0.1/Backbeat_1.0.1_amd64.AppImage";
       flake = false;
     };
 
