@@ -125,6 +125,14 @@ in
       pulseaudio # for pactl
       unstable.waytator
 
+      # OBS (remove after 26.11)
+      (unstable.wrapOBS {
+        plugins = with pkgs.unstable.obs-studio-plugins; [
+          obs-pipewire-audio-capture
+          obs-vkcapture
+        ];
+      })
+
       # Custom commands
       (
         runCommand "boorupaper" {
@@ -204,6 +212,8 @@ in
         ];
       };
     };
+    /*
+    FIXME: OBS 33 is broken due to plugin path changes
     obs-studio = {
       enable = true;
       package = pkgs.unstable.obs-studio;
@@ -212,6 +222,7 @@ in
         obs-vkcapture
       ];
     };
+    */
     zen-browser = {
       enable = true;
       setAsDefaultBrowser = true;
