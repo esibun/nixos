@@ -63,18 +63,7 @@ in
       hyprpolkitagent # Authentication dialogs
       rofi
       seatd # fix cursor size
-      ((waybar.overrideAttrs (final: prev: {
-        # pull in commit fixing hyprland lua (0.16.0 fixes this, but not in nixpkgs yet)
-        src = pkgs.fetchFromGitHub {
-          owner = "Alexays";
-          repo = "Waybar";
-          rev = "05945748dccce28bf96d26d8f64a9e69a8dd49ba";
-          hash = "sha256-51R3mIt8cLNvh/X5qe9vOqeJCj0U9KRyemVE5y+OhiU=";
-        };
-      })).override {
-        # requires way more overriding for something I'm not using
-        cavaSupport = false;
-      })
+      waybar
       xdg-utils
 
       # General Dependencies
@@ -92,7 +81,7 @@ in
       roboto
       source-han-sans
       noto-fonts-color-emoji
-      ttf_bitstream_vera # to fix certain emoji
+      ttf-bitstream-vera # to fix certain emoji
       unifont
 
       # Command Prompt
@@ -125,14 +114,6 @@ in
       pulseaudio # for pactl
       unstable.waytator
 
-      # OBS (remove after 26.11)
-      (unstable.wrapOBS {
-        plugins = with pkgs.unstable.obs-studio-plugins; [
-          obs-pipewire-audio-capture
-          obs-vkcapture
-        ];
-      })
-
       # Custom commands
       (
         runCommand "boorupaper" {
@@ -149,7 +130,7 @@ in
 
           # patch shebang (patchShebang seems to not work here)
           substitute ${inputs.boorupaper}/boorupaper.sh $out/bin/boorupaper \
-            --replace "#!/bin/bash" "#!${pkgs.runtimeShell}"
+            --replace-fail "#!/bin/bash" "#!${pkgs.runtimeShell}"
           chmod +x $out/bin/boorupaper
 
           wrapProgram $out/bin/boorupaper \
@@ -212,8 +193,6 @@ in
         ];
       };
     };
-    /*
-    FIXME: OBS 33 is broken due to plugin path changes
     obs-studio = {
       enable = true;
       package = pkgs.unstable.obs-studio;
@@ -222,7 +201,6 @@ in
         obs-vkcapture
       ];
     };
-    */
     zen-browser = {
       enable = true;
       setAsDefaultBrowser = true;
