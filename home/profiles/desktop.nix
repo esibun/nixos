@@ -101,6 +101,12 @@ in
           ../../files/custom-games.patch
         ];
       }))
+      (unstable.wrapOBS {
+        plugins = with pkgs.unstable.obs-studio-plugins; [
+          obs-pipewire-audio-capture
+          obs-vkcapture
+        ];
+      })
 
       # Utilities
       awscli2 # to enable 'aws login'
@@ -192,14 +198,6 @@ in
           }
         ];
       };
-    };
-    obs-studio = {
-      enable = true;
-      package = pkgs.unstable.obs-studio;
-      plugins = with pkgs.unstable.obs-studio-plugins; [
-        obs-pipewire-audio-capture
-        obs-vkcapture
-      ];
     };
     zen-browser = {
       enable = true;
