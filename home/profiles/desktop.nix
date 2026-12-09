@@ -451,7 +451,8 @@ in
       ];
       OnReloadCmds = [
         "systemctl --user restart hyprpaper && systemctl --user start wallpaper-rotate"
-        "systemctl --user restart hyprpolkitagent"
+        # Without the gamemoded restart, polkit rules fail to load
+        "systemctl --user restart hyprpolkitagent && systemctl --user restart gamemoded"
         "systemctl --user restart waybar"
       ];
     in ''
