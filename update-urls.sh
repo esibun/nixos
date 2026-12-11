@@ -21,6 +21,11 @@ GFL2=$(echo $PAGE | jq -r ".data[] | select(.type==5).Url")
 sed -i "s@http.*gf2-us.*exe@$GFL2@" ./home/profiles/gaming.nix
 echo "Done!"
 
+# Silver Palace
+# Loads link from /latest.json, entrance.downloadLinks.pc but it's a basic redirect like EF
+echo "Updating Silver Palace..."
+echo "Not necessary."
+
 # LR2oraja-EndlessDream
 # Managed by flake
 echo "Updating LR2oraja-EndlessDream..."

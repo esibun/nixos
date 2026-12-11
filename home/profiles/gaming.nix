@@ -26,14 +26,6 @@ let
       url = "https://cdn2.steamgriddb.com/icon_thumb/9f2dab581c42e1381065d4d6dbd75d1a.png";
       hash = "sha256-NXDkBBgIOUuaqG3gVtftrGz7Wa2hOAmnEEzMuaM0VsI=";
     };
-    nte = pkgs.fetchurl {
-      url = "https://cdn2.steamgriddb.com/icon/92d69cf8519a334ced3f55142c811d95.png";
-      hash = "sha256-FOB4eQ+8Qj1VLpvMXg3U0NBwkmMZCGMieMaXDUGrb/8=";
-    };
-    wuwa = pkgs.fetchurl {
-      url = "https://cdn2.steamgriddb.com/icon/9d435d2e017f7a7384f4e1c6a6f2d169.png";
-      hash = "sha256-pBJnQ7kyCyGRv7Tdu3l1e7wELKLLLLN4Hd9hZQQWsy4=";
-    };
   };
   callPackage = pkgs.lib.callPackageWith (pkgs // {
     gamePrefix = "${pkgs.mangohud}/bin/mangohud ${pkgs.obs-studio-plugins.obs-vkcapture}/bin/obs-gamecapture";
@@ -181,6 +173,20 @@ in
         gamePostfix = "-s";
         icon = icons.beatoraja;
       }))
+
+      # Silver Palace
+      #
+      # AC Unknown, assuming ACE.  Installer will report bind mount as -1B available, install to C: and move into game/ directory manually.
+      (callPackage ../pkgs/wine-game.nix {
+        title = "Silver Palace";
+        baseDir = "${config.home.homeDirectory}/.local/share/games/silverpalace";
+        shortname = "silverpalace";
+        installerUrl = "https://hestore.elementagames.com/api/he/download?appId=sdk_launchen_prod&source=KHNpZ21vYnx8KQ&platform=global_prod";
+        mainBinary = "SilverPalaceGamesGlobal/Silver Palace/SilverPalaceClient.exe";
+        launcherBinary = "SilverPalaceLauncherGlobal/Launcher.exe";
+        useUmu = true;
+        customProtonPath = compatTool pkgs.unstable.dwproton-bin;
+      })
 
       # Game Tools
       gamescope
