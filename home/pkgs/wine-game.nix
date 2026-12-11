@@ -100,6 +100,9 @@ let
       lib.makeLibraryPath extraLib
     }"
 
+    # ensure base directory structure
+    mkdir -p ${baseDir}/{fakehome,game,prefix}
+
     if ${lib.boolToString useUmu} && [ -n "$STEAM_LIBS_PATHS" ]; then
       export BASEPROTONPATH="${customProtonPath}"
       if [ $BASEPROTONPATH == "" ]; then
