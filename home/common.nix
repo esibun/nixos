@@ -41,6 +41,12 @@
         fi
       '';
     };
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true;
+      enableBashIntegration = false;
+      enableFishIntegration = true;
+    };
     fish = {
       enable = true;
       interactiveShellInit = ''
