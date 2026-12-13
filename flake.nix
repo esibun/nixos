@@ -28,6 +28,15 @@
     #
     # App Level Packages
     #
+    hermes-agent = {
+      url = "github:NousResearch/hermes-agent/v1.0.3";
+      # See: https://github.com/NousResearch/hermes-agent/blob/8638d83597e89a1f14c18b5059e7dafa42a9cc1b/nix/pm-packages.nix#L60
+      # Hermes is patching the patchelf binary with a fix that is already fixed upsteram, but hasn't made it to the hermes
+      # repository yet.  For now, disable the nixpkgs follow so we pin to the version of nixpkgs the upstream flake uses
+      #inputs.nixpkgs.follows = "nixpkgs-unstable";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     lr2oraja-endlessdream-nix = {
       url = "github:benjiae/lr2oraja-endlessdream-nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
