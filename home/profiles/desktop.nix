@@ -548,6 +548,19 @@ in
 
         (keybind { key = "${mod} + mouse:272"; func = ''dsp.window.drag()''; flags = "mouse"; })
       ] ++ (map (x: keybind (x // { flags = { locked = true; }; } )) alwaysActiveKeybinds);
+      device = [
+        # remove pointer acceleration from both ydotool virtual devices
+        {
+          name = "ydotoold-virtual-device";
+          sensitivity =  0;
+          accel_profile = "flat";
+        }
+        {
+          name = "ydotoold-virtual-device-1";
+          sensitivity = 0;
+          accel_profile = "flat";
+        }
+      ];
       workspace_rule = [
         # smart gaps rules
         {
