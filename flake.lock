@@ -51,11 +51,11 @@
     "endfield-wine-crossover": {
       "flake": false,
       "locked": {
-        "lastModified": 1796538714,
-        "narHash": "sha256-mkacfAXcN9HcDrOgt6VGV7uTzJn1YeJTeGXQwI/UuCA=",
+        "lastModified": 1797253336,
+        "narHash": "sha256-iUj6l1pEgmg4tL4wHfknWXpLswT+ASMFiJf4bA0rT5Q=",
         "owner": "mary-ext",
         "repo": "crossover-wine-endfield",
-        "rev": "cf90adb667ca660c500f447c96aee6d318c9d74c",
+        "rev": "8b6d9e092a8ea7ab81cdd40826e7f611f61ba3eb",
         "type": "github"
       },
       "original": {
@@ -242,11 +242,11 @@
     },
     "nixpkgs_3": {
       "locked": {
-        "lastModified": 1797089183,
-        "narHash": "sha256-8pBgmprtVWV3hA7J31K7NwHl9W8G9B27mjrBEAHa/yM=",
+        "lastModified": 1797243615,
+        "narHash": "sha256-cYyke1a3amlesLdu33moyhg7741pkxk5mSHfta6kYyo=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
+        "rev": "58ac2f0e900fb9d4929b18f4e4c5864aeabeb978",
         "type": "github"
       },
       "original": {
@@ -332,11 +332,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796912604,
-        "narHash": "sha256-gynJGCs4lnjbCPnFVV9POZAI87OgrDElg3rI4C6H7zg=",
+        "lastModified": 1797297913,
+        "narHash": "sha256-ZGPSamuinjc4Yjn+0Ai1LQ4h8jsZdImJJ9UvVilYiLo=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "5232fa8576de46590d681a7ade3e4c9140b7b136",
+        "rev": "e249e8772f90aaa8b0d7ee44e34ac06ff7c16c95",
         "type": "github"
       },
       "original": {
