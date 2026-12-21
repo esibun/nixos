@@ -41,6 +41,9 @@
       automatic = true;
       options = lib.mkForce "-d";
     };
+    settings = {
+      max-jobs = 1;
+    };
   };
 
   users = {
