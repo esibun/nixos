@@ -24,6 +24,16 @@
     };
   };
 
+  programs = {
+    nix-ld = {
+      libraries = with pkgs; [
+        (pkgs.runCommand "steamrun-lib" {} "mkdir $out; ln -s ${pkgs.steam-run.fhsenv}/usr/lib64 $out/lib")
+        (pkgs.runCommand "appimgrun-lib" {} "mkdir $out; ln -s ${pkgs.appimage-run.fhsenv}/usr/lib64 $out/lib")
+        glew # for xsanity (TODO: can we move this to a wrapper?)
+      ];
+    };
+  };
+
   # Hasn't been necessary for a while (since MH:Wilds release); though keeping this here just in case drivers decide to break again
   #system = {
   #  replaceDependencies.replacements = (lib.optional (pkgs.unstable.libgbm != pkgs.libgbm) [
