@@ -15,7 +15,6 @@ let
     findutils # find
     gawk # awk
   ];
-  hermes_ver = "1.0.3";
   hyprbg = pkgs.fetchurl {
     url = "https://cdn.donmai.us/original/62/df/__aa_12_and_lind_girls_frontline_and_1_more_drawn_by_yakupan__62dfeb4066ce6bf6c761cea62c5aa0c7.jpg";
     hash = "sha256-MzW/idBeCF3t+CO60G1O74PUkh0CEldXWyY8tB8mH48=";
@@ -23,7 +22,6 @@ let
 in
 {
   imports = [
-    inputs.hermes-agent.homeManagerModules.default
     inputs.nix-flatpak.homeManagerModules.nix-flatpak
     inputs.zen-browser.homeModules.beta
   ];
@@ -117,14 +115,11 @@ in
       freecad
       gnome-disk-utility
       nautilus
+      opencode
       orca-slicer
       pavucontrol
       pulseaudio # for pactl
       unstable.waytator
-
-      # Other
-      (inputs.hermes-agent.packages.${system}.default.override { version = hermes_ver; })
-      (inputs.hermes-agent.packages.${system}.desktop.override { version = hermes_ver; })
 
       # Custom commands
       (
@@ -215,12 +210,6 @@ in
   };
 
   services = {
-    hermes-agent = {
-      enable = true;
-      # needs explicit version override; see NousResearch/hermes-agent#144616
-      package = (inputs.hermes-agent.packages.${system}.default.override { version = hermes_ver; });
-      gateway.enable = true;
-    };
     hypridle = {
       enable = true;
       settings = {
