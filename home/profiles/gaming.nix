@@ -89,7 +89,7 @@ in
               BUILDDIR=$(mktemp -d)
               cd $BUILDDIR
               cp ${inputs.endfield-wine-crossover}/tools/direct-launch.c $BUILDDIR
-              ${pkgs.podman}/bin/podman run -it --rm -v $BUILDDIR:/mnt devitllc/mingw-w64 /usr/local/bin/x86_64-w64-mingw32-gcc -O2 -municode -o direct-launch.exe direct-launch.c -luser32 || exit 1
+              ${pkgs.podman}/bin/podman run -it --rm -v $BUILDDIR:/mnt docker.io/devitllc/mingw-w64 /usr/local/bin/x86_64-w64-mingw32-gcc -O2 -municode -o direct-launch.exe direct-launch.c -luser32 || exit 1
               cp $BUILDDIR/direct-launch.exe ~/.local/share/games/endfield/game/
             fi
           '';
