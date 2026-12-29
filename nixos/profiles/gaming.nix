@@ -16,5 +16,11 @@
     };
   };
 
+  # required for endfield's direct-launch comp
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true;
+  };
+
   users.users.esi.extraGroups = lib.mkDefault ["gamemode" "uinput"];
 }
