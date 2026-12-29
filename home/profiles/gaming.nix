@@ -96,8 +96,7 @@ in
           executable = true;
           destination = "/bin/ensure-endfield-patches";
         }}/bin/ensure-endfield-patches || exit 1";
-        # TODO: Autodetect launcher version - probably better done as a direct-launch patch
-        gamePostfix = ''--launcher "Z:\home\esi\.local\share\games\endfield\game\GRYPHLINK\1.6.0\Games.exe" --game-dir "Z:\home\esi\.local\share\games\endfield\game\Arknights Endfield"'';
+        gamePostfix = ''--launcher "Z:\home\esi\.local\share\games\endfield\game\GRYPHLINK\\$(find "$HOME/.local/share/games/endfield/game/GRYPHLINK" -maxdepth 1 -type d -printf '%f\n' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -n1)\Games.exe" --game-dir "Z:\home\esi\.local\share\games\endfield\game\Arknights Endfield"'';
         extraGamescopeFlags = "--force-grab-cursor"; # prevent cursor getting stuck at edge of screen and preventing camera movement
         customProtonPath = compatTool pkgs.unstable.dwproton-bin; # game uses ACE, dwproton recommended
       })
