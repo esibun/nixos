@@ -63,7 +63,17 @@ in
         launcherBinary = "YostarGames/Arknights_EN_Gamelauncher/Arknights_EN_Gamelauncher.exe";
         icon = icons.arknights;
         useUmu = true;
-        useGamescope = false; # FIXME: gamescope causes random game freezing (music still plays but video is frozen in place)
+        scriptPre = "${pkgs.writeTextFile {
+          name = "ensure-arknights-patches";
+          text = ''
+             # Force windowed mode to avoid the game constantly trying to fullscreen inside gamescope
+             #  leading to eventual game crash
+             sed -i 's/"Screenmanager Fullscreen mode_h\([0-9]\+\)"=dword:[0-9]\+/"Screenmanager Fullscreen mode_h\1"=dword:00000003/' $HOME/.local/share/games/arknights/prefix/user.reg
+          '';
+          executable = true;
+          destination = "/bin/ensure-arknights-patches";
+        }}/bin/ensure-arknights-patches || exit 1";
+        useGamescope = true;
         customProtonPath = compatTool pkgs.unstable.dwproton-bin; # game has no AC issues, can use any version of proton here
       })
 
