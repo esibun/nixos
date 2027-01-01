@@ -36,14 +36,83 @@ let
 in
 {
   options = {
-    gamescopeFlags = lib.mkOption {
-      default = "";
-      description = ''
-        Flags to pass to Gamescope when launching programs
+    monitorConfig = let
+      # Dimension attributes shared by main and lowlatency.
+      dimensionAttrs = {
+        height = lib.mkOption {
+          type = lib.types.ints.unsigned;
+          example = 2560;
+          description = "Monitor height in pixels.";
+        };
+        width = lib.mkOption {
+          type = lib.types.ints.unsigned;
+          example = 3840;
+          description = "Monitor width in pixels.";
+        };
+        refresh = lib.mkOption {
+          type = lib.types.ints.unsigned;
+          example = 240;
+          description = "Monitor refresh rate in Hz.";
+        };
+      };
+      modeModule = lib.types.submodule ({ config, ... }: {
+        options = dimensionAttrs;
+      });
+    in lib.mkOption {
+      type = lib.types.submodule ({ config, ... }: {
+        options = {
+          main = lib.mkOption {
+            type = modeModule;
+            description = "Primary resolution (required).";
+          };
+
+          lowlatency = lib.mkOption {
+            type = lib.types.nullOr modeModule;
+            description = "Optional low-latency resolution.";
+          };
+        };
+      });
+      default = { };
+      example = lib.literalExpression ''
+        {
+          monitorConfig = {
+            main = {
+              width = 3840;
+              height = 2160;
+              refresh = 240;
+            };
+            lowlatency = {
+              width = 1920;
+              height = 1080;
+              refresh = 480;
+            };
+          };
+        }
       '';
-    };
+      description = ''
+        Per-monitor resolution configuration.
+
+        `main` is required - this is the primary resolution that gamescope
+        should render at for most games.  `width`, `height`, and `refresh`
+        are all required fields.
+
+        `lowlatency` is optional - if defined, this is the resolution that
+        gamescope should render at for specific games that demand minimal
+        latency.  If not defined, inherits main settings.  Used for
+        monitors that have a specific refresh rate overdrive mode.
+      '';
+    };  
   };
-  config = {
+  config = let
+    mainGamescopeString = "-w ${toString config.monitorConfig.main.width} -h ${toString config.monitorConfig.main.height} -r ${toString config.monitorConfig.main.refresh}";
+    llGamescopeString = "-w ${toString config.monitorConfig.lowlatency.width} -h ${toString config.monitorConfig.lowlatency.height} -r ${toString config.monitorConfig.lowlatency.refresh}";
+  in {
+    monitorConfig.lowlatency = {
+      height  = lib.mkDefault config.monitorConfig.main.height;
+      width   = lib.mkDefault config.monitorConfig.main.width;
+      refresh = lib.mkDefault config.monitorConfig.main.refresh;
+    };
+
     home.packages = with pkgs; [
       # Games
       ares
@@ -74,6 +143,7 @@ in
           destination = "/bin/ensure-arknights-patches";
         }}/bin/ensure-arknights-patches || exit 1";
         useGamescope = true;
+        extraGamescopeFlags = "${mainGamescopeString}";
         customProtonPath = compatTool pkgs.unstable.dwproton-bin; # game has no AC issues, can use any version of proton here
       })
 
@@ -107,7 +177,7 @@ in
           destination = "/bin/ensure-endfield-patches";
         }}/bin/ensure-endfield-patches || exit 1";
         gamePostfix = ''--launcher "Z:\home\esi\.local\share\games\endfield\game\GRYPHLINK\\$(find "$HOME/.local/share/games/endfield/game/GRYPHLINK" -maxdepth 1 -type d -printf '%f\n' | grep -E '^[0-9]+(\.[0-9]+)*$' | sort -V | tail -n1)\Games.exe" --game-dir "Z:\home\esi\.local\share\games\endfield\game\Arknights Endfield"'';
-        extraGamescopeFlags = "--force-grab-cursor"; # prevent cursor getting stuck at edge of screen and preventing camera movement
+        extraGamescopeFlags = "${mainGamescopeString} --force-grab-cursor"; # prevent cursor getting stuck at edge of screen and preventing camera movement
         customProtonPath = compatTool pkgs.unstable.dwproton-bin; # game uses ACE, dwproton recommended
       })
 
@@ -133,6 +203,7 @@ in
           freetype
           harfbuzz
         ];
+        extraGamescopeFlags = "${mainGamescopeString}";
         customProtonPath = compatTool pkgs.unstable.dwproton-bin; # game has no AC issues, can use any version of proton here
       })
 
@@ -180,6 +251,7 @@ in
         # obs-gamecapture hates injecting into opengl games for some reason, unknown reason
         gamePrefix = "env LD_PRELOAD=$\{LD_PRELOAD\}:${pkgs.unstable.obs-studio-plugins.obs-vkcapture}/lib/obs_glcapture/libobs_glcapture.so";
         gamePostfix = "-s";
+        extraGamescopeFlags = "${llGamescopeString}";
         icon = icons.beatoraja;
       }))
 
@@ -194,6 +266,7 @@ in
         mainBinary = "SilverPalaceGamesGlobal/Silver Palace/SilverPalaceClient.exe";
         launcherBinary = "SilverPalaceLauncherGlobal/Launcher.exe";
         useUmu = true;
+        extraGamescopeFlags = "${mainGamescopeString}";
         customProtonPath = compatTool pkgs.unstable.dwproton-bin;
       })
 

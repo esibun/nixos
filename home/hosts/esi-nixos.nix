@@ -15,7 +15,18 @@
     };
   };
 
-  gamescopeFlags = "-w 3840 -h 2160 -r 480 -F fsr --hdr-enabled -f";
+  monitorConfig = {
+    main = {
+      width = 3840;
+      height = 2560;
+      refresh = 240;
+    };
+    lowlatency = {
+      width = 1920;
+      height = 1080;
+      refresh = 480;
+    };
+  };
 
   home = {
     homeDirectory = "/home/esi";

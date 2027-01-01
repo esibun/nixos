@@ -8,7 +8,13 @@
     ../profiles/gaming.nix
   ];
 
-  gamescopeFlags = "-w 2560 -h 1600 -r 144 -F fsr -f";
+  monitorConfig = {
+    main = {
+      width = 2560;
+      height = 1440;
+      refresh = 165;
+    };
+  };
 
   home = {
     homeDirectory = "/home/esi";
