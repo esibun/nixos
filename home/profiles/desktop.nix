@@ -65,7 +65,17 @@ in
       hyprpolkitagent # Authentication dialogs
       rofi
       seatd # fix cursor size
-      waybar
+      (waybar.overrideAttrs (final: prev: {
+        patches = waybar.patches ++ [
+          (pkgs.fetchurl {
+            # Several approaches proposed, decision not taken by upstream yet:
+            # - #5281 (this one) - remove legacy detection since Hyprland 0.57 removes legacy config
+            # - #5421 - detect legacy config via eval instead of sysinfo (async)
+            url = "https://patch-diff.githubusercontent.com/raw/Alexays/Waybar/pull/5281.patch";
+            hash = "sha256-QwhOdOXaFlKKBR91kKhtDOT/kYe5scFN5JIyLXpw/SU=";
+          })
+        ];
+      }))
       xdg-utils
 
       # General Dependencies
