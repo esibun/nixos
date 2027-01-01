@@ -18,7 +18,7 @@
   monitorConfig = {
     main = {
       width = 3840;
-      height = 2560;
+      height = 2160;
       refresh = 240;
     };
     lowlatency = {

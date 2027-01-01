@@ -41,7 +41,7 @@ in
       dimensionAttrs = {
         height = lib.mkOption {
           type = lib.types.ints.unsigned;
-          example = 2560;
+          example = 2160;
           description = "Monitor height in pixels.";
         };
         width = lib.mkOption {
@@ -106,6 +106,8 @@ in
   config = let
     mainGamescopeString = "-w ${toString config.monitorConfig.main.width} -h ${toString config.monitorConfig.main.height} -r ${toString config.monitorConfig.main.refresh}";
     llGamescopeString = "-w ${toString config.monitorConfig.lowlatency.width} -h ${toString config.monitorConfig.lowlatency.height} -r ${toString config.monitorConfig.lowlatency.refresh}";
+    # zero-pad hex strings to 8 characters for direct .reg edits needed by Arknights
+    padDword = s: (builtins.concatStringsSep "" (builtins.genList (_: "0") (builtins.sub 8 (builtins.stringLength s)))) + s;
   in {
     monitorConfig.lowlatency = {
       height  = lib.mkDefault config.monitorConfig.main.height;
@@ -135,9 +137,19 @@ in
         scriptPre = "${pkgs.writeTextFile {
           name = "ensure-arknights-patches";
           text = ''
-             # Force windowed mode to avoid the game constantly trying to fullscreen inside gamescope
-             #  leading to eventual game crash
-             sed -i 's/"Screenmanager Fullscreen mode_h\([0-9]\+\)"=dword:[0-9]\+/"Screenmanager Fullscreen mode_h\1"=dword:00000003/' $HOME/.local/share/games/arknights/prefix/user.reg
+            # Small caveat: mode 3 will force a small amount of border around the edges even after setting
+            #  the window size manually to the exact size of the monitor.  Unfortunately no way around this
+            #  known.
+            # Force windowed mode to avoid the game constantly trying to fullscreen inside gamescope
+            #  leading to eventual game crash
+            sed -i 's/"Screenmanager Fullscreen mode_h\([0-9]\+\)"=dword:[0-9]\+/"Screenmanager Fullscreen mode_h\1"=dword:00000003/' $HOME/.local/share/games/arknights/prefix/user.reg
+
+            # Manually set resolution to same resolution as gamescope (minus a bit of height; native overrides this.
+            #  odd behavior, but this is how the game is actually saving resolution)
+            sed -i 's/"Screenmanager Resolution Width_h\([0-9]\+\)"=dword:[0-9a-f]\+/"Screenmanager Resolution Width_h\1"=dword:${padDword (lib.strings.toLower (lib.toHexString config.monitorConfig.main.width))}/' $HOME/.local/share/games/arknights/prefix/user.reg
+            sed -i 's/"Screenmanager Resolution Height_h\([0-9]\+\)"=dword:[0-9a-f]\+/"Screenmanager Resolution Height_h\1"=dword:${padDword (lib.strings.toLower (lib.toHexString (config.monitorConfig.main.height)))}/' $HOME/.local/share/games/arknights/prefix/user.reg
+            sed -i 's/"Screenmanager Resolution Window Width_h\([0-9]\+\)"=dword:[0-9a-f]\+/"Screenmanager Resolution Window Width_h\1"=dword:${padDword (lib.strings.toLower (lib.toHexString config.monitorConfig.main.width))}/' $HOME/.local/share/games/arknights/prefix/user.reg
+            sed -i 's/"Screenmanager Resolution Window Height_h\([0-9]\+\)"=dword:[0-9a-f]\+/"Screenmanager Resolution Window Height_h\1"=dword:${padDword (lib.strings.toLower (lib.toHexString (config.monitorConfig.main.height)))}/' $HOME/.local/share/games/arknights/prefix/user.reg
           '';
           executable = true;
           destination = "/bin/ensure-arknights-patches";
