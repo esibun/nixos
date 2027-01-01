@@ -3,12 +3,17 @@
         "name": "topbar",
         "layer": "top",
         "position": "top",
+        "height": 44,
+        "margin-top": 8,
+        "margin-bottom": 8,
         "output": [
             "DP-2",
             "eDP-2",
             "HDMI-A-1"
         ],
         "modules-left": [
+            "custom/logo",
+            "custom/separator",
             "hyprland/workspaces",
             "hyprland/submap"
         ],
@@ -20,13 +25,11 @@
             "tray",
             "pulseaudio",
             "battery",
-            "custom/weather",
-            "clock",
-            "custom/poweroff"
+            "clock"
         ],
         "hyprland/workspaces": {
             "format": "{icon}",
-            "format-icons": {
+            /*"format-icons": {
                 "1": "¹󱣵",
                 "2": "²",
                 "3": "³󰙯",
@@ -38,7 +41,7 @@
                 "9": "󰲱",
                 "10": "󰿭",
                 "default": ""
-            }
+            }*/
         },
         "privacy": {
             "icon-size": 27,
@@ -61,7 +64,7 @@
         "clock": {
             /* note: padding modifiers don't work despite docs saying they do (Waybar#1447) */
             "interval": 1,
-            "format": "<b>{:%I:%M:%S %p}</b>",
+            "format": "<b>{:%I:%M}</b>",
             "format-alt": "{:%m/%d/%Y}",
             "tooltip-format": "<tt><small>{calendar}</small></tt>"
         },
@@ -76,16 +79,13 @@
             "tooltip-format": "󰓃 {volume}%  {source_volume}%",
             "on-click": "pavucontrol"
         },
-        "custom/weather": {
-            "return-type": "json",
-            "exec": "sh $HOME/.config/waybar/scripts/weather.sh",
-            "interval": 300,
-            "on-click": "firefox https://wttr.in"
+        "custom/logo": {
+          "format": "\uf313",
+          "tooltip": false
         },
-        "custom/poweroff": {
-            "tooltip": false,
-            "format": "",
-            "on-click": "bash $HOME/.config/waybar/scripts/poweroff.sh"
-        },
+        "custom/separator": {
+          "format": "|",
+          "tooltip": false
+        }
     }
 ]

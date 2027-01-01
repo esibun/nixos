@@ -59,6 +59,11 @@
       flake = false;
     };
 
+    catppuccin-waybar = {
+      url = "github:catppuccin/waybar";
+      flake = false;
+    };
+
     boorupaper = {
       url = "github:awtawsif/boorupaper";
       flake = false;

@@ -47,6 +47,8 @@ in
         source = ../../files/configs/waybar;
         recursive = true;
       };
+      ".config/waybar/latte.css".source = "${inputs.catppuccin-waybar}/themes/latte.css";
+      ".config/waybar/mocha.css".source = "${inputs.catppuccin-waybar}/themes/mocha.css";
 
       ".config/boorupaper/boorupaper.conf".source = ../../files/configs/boorupaper.conf;
       ".config/rofi/config.rasi".source = "${inputs.rofi-adi1090x}/files/launchers/type-1/style-5.rasi";
@@ -78,6 +80,7 @@ in
       font-awesome_5
       nerd-fonts.symbols-only
       nerd-fonts.ubuntu
+      poppins
       roboto
       source-han-sans
       noto-fonts-color-emoji

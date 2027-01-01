@@ -1,0 +1,194 @@
+/* ============================================================
+   Waybar style.css — dark "card" theme inspired by the
+   Waybar Bluetooth module mockup, recolored to
+   Catppuccin Mocha with a Red accent scheme.
+   ============================================================ */
+
+@import "mocha.css";
+
+/* ------------------------------------------------------------
+   Bar & global
+   ------------------------------------------------------------ */
+* {
+    font-family: "Poppins Medium", "Poppins", sans-serif;
+    font-weight: 500;
+    font-size: 19px;
+    min-height: 0;
+}
+
+window {
+    background-color: transparent;
+}
+
+/* Floating bar: the whole waybar is one rounded, bordered card.
+   NOTE: alpha 0.99 instead of a fully opaque @base — see
+   https://github.com/Alexays/Waybar/issues/3882. GTK doesn't clip a
+   100%-opaque background to border-radius, so the corners render
+   black; a sub-1.0 alpha forces proper rounding (visually identical). */
+window#waybar {
+    background-color: rgba(30, 30, 46, 0.99); /* @base with 0.99 alpha */
+    color: @text;
+    margin: 12px 18px;             /* floats off screen edges */
+    border: 2.25px solid alpha(@red, 0.45);
+    border-radius: 24px;
+    box-shadow: 0 6px 27px alpha(@crust, 0.6);
+    padding: 0 9px;
+}
+
+/* ------------------------------------------------------------
+   Modules — flat inside the floating bar; no individual cards
+   ------------------------------------------------------------ */
+#workspaces,
+#custom-bluetooth,
+#custom-bt-devices,
+#battery,
+#network,
+#pulseaudio,
+#clock,
+#tray,
+#cpu,
+#memory,
+#disk,
+#temperature,
+#backlight {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 6px 15px;
+    margin: 0 3px;
+    transition: all 0.25s ease;
+}
+
+/* ------------------------------------------------------------
+   NixOS logo (custom/logo module) with separator, like the
+   mockup's "W |" branding at the far left
+   ------------------------------------------------------------ */
+#custom-logo {
+    /* NixOS glyph (U+F313) only exists in a Nerd Font */
+    font-family: "JetBrainsMono Nerd Font", "Poppins Medium", sans-serif;
+    color: @text;                 /* white, like the rest of the bar */
+    font-size: 20px;
+    padding: 2px 14px 2px 22px;   /* generous left padding, like the mockup */
+    margin: 0 2px;
+}
+
+/* Separator: a thin box-drawing glyph in its own module. The glyph is
+   intrinsically shorter than the bar, so it reads as a partial-height
+   divider without margins/borders that would force a min bar height. */
+#custom-separator {
+    font-family: "Poppins Medium", sans-serif;
+    color: alpha(@overlay1, 0.5);
+    padding: 2px 4px;
+}
+
+/* ------------------------------------------------------------
+   Bluetooth module (custom/bluetooth in config)
+   ------------------------------------------------------------ */
+#custom-bluetooth {
+    /* gradient pill, red -> maroon -> peach */
+    background: linear-gradient(90deg,
+        alpha(@red, 0.9),
+        alpha(@maroon, 0.8),
+        alpha(@peach, 0.6));
+    border-radius: 15px;
+    color: @crust;
+    font-weight: bold;
+}
+#custom-bluetooth.connected {
+    box-shadow: 0 0 18px alpha(@red, 0.45);
+}
+#custom-bluetooth.disconnected {
+    background: @surface0;
+    color: @overlay1;
+    box-shadow: none;
+}
+
+/* ------------------------------------------------------------
+   Battery — green fill states, red when low
+   ------------------------------------------------------------ */
+#battery {
+    color: @green;
+}
+#battery.warning {
+    color: @yellow;
+}
+#battery.critical {
+    color: @red;
+    animation: blink-critical 1s linear infinite;
+}
+@keyframes blink-critical {
+    to { opacity: 0.45; }
+}
+
+/* ------------------------------------------------------------
+   Workspaces — active pill with red gradient
+   ------------------------------------------------------------ */
+#workspaces button {
+    color: @subtext0;
+    background: @surface0;
+    border: 1.5px solid transparent;
+    border-radius: 12px;
+    padding: 3px 15px;
+    margin: 0 4px;
+}
+#workspaces button:hover {
+    background: @surface1;
+    color: @text;
+}
+#workspaces button.active {
+    background: linear-gradient(90deg, @red, @maroon);
+    color: @crust;
+    font-weight: bold;
+    box-shadow: 0 0 12px alpha(@red, 0.45);
+}
+#workspaces button.focused,
+#workspaces button.visible {
+    color: @text;
+}
+#workspaces button.urgent {
+    background: @red;
+    color: @crust;
+}
+
+/* ------------------------------------------------------------
+   Clock — highlighted like the mockup's time pill
+   ------------------------------------------------------------ */
+#clock {
+    color: @text;
+    font-weight: bold;
+}
+
+/* ------------------------------------------------------------
+   Network / audio / misc — subtle red hover glow
+   ------------------------------------------------------------ */
+#network.disconnected {
+    color: @red;
+}
+#pulseaudio.muted {
+    color: @overlay1;
+}
+#tray {
+    padding: 4px 8px;
+}
+
+/* Gentle hover glow on individual items */
+#workspaces:hover,
+#custom-bluetooth:hover,
+#battery:hover,
+#network:hover,
+#pulseaudio:hover,
+#clock:hover {
+    box-shadow: 0 0 15px alpha(@red, 0.35);
+    border-radius: 15px;
+}
+
+/* Tooltip */
+tooltip {
+    background: alpha(@crust, 0.95);
+    border: 1.5px solid alpha(@red, 0.4);
+    border-radius: 15px;
+    padding: 15px;
+}
+tooltip label {
+    color: @text;
+}
