@@ -6,10 +6,8 @@ if wezterm.config_builder then
   config = wezterm.config_builder()
 end
 
-config.front_end = "WebGpu"
-
 -- Colors & Appearance
-config.color_scheme = "nord"
+config.color_scheme = "Catppuccin Mocha"
 config.use_fancy_tab_bar = false
 config.tab_bar_at_bottom = true
 config.window_background_opacity = 0.95

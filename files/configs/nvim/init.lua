@@ -24,13 +24,21 @@ return require("lazy").setup({
     dependencies = "kyazdani42/nvim-web-devicons",
   },
 
-  -- Nord (color scheme)
+  -- Catppuccin Mocha (color scheme)
   {
-    "shaunsingh/nord.nvim",
+    "catppuccin/nvim",
     lazy = false,
     priority = 1000,
     config = function()
-      require('nord').set()
+      require('catppuccin').setup({
+        flavor = "auto",
+        background = {
+          light = "latte",
+          dark = "mocha"
+        },
+      })
+
+      vim.cmd.colorscheme "catppuccin"
     end,
   },
 

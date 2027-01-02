@@ -30,15 +30,15 @@ in
     fontconfig.enable = true;
   };
 
-  gtk = let
-    quartz-nord = {
-      name = "Quartz Nord";
-      package = (pkgs.callPackage ../pkgs/quartz-nord.nix {});
-    };
-  in {
+  gtk = {
     enable = true;
-    theme = quartz-nord;
-    gtk4.theme = quartz-nord;
+    theme = {
+      name = "Catppuccin";
+      package = pkgs.catppuccin-gtk;
+    };
+    gtk2.enable = true;
+    gtk3.enable = true;
+    gtk4.enable = true;
   };
 
   home = {
@@ -246,7 +246,10 @@ in
       settings = {
         hide-on-action = false;
       };
-      style = ../../files/configs/swaync/style.css;
+      style = pkgs.fetchurl {
+        url = "https://github.com/catppuccin/swaync/releases/download/v1.0.1/catppuccin-mocha.css";
+        hash = "sha256-EKTAKCU9HlxrrVjNhyMRq7WGfz8DM9IFPUIEGl3nHbo=";
+      };
     };
   };
 
