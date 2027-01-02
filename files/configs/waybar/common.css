@@ -24,7 +24,7 @@ window {
    100%-opaque background to border-radius, so the corners render
    black; a sub-1.0 alpha forces proper rounding (visually identical). */
 window#waybar {
-    background-color: rgba(30, 30, 46, 0.99); /* @base with 0.99 alpha */
+    background-color: alpha(@base, 0.99);
     color: @text;
     margin: 12px 18px;             /* floats off screen edges */
     border: 2.25px solid alpha(@red, 0.45);
